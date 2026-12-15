@@ -5,6 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>AntiSlop™ — The Ultimate Guide to Making Websites That Don't Look Like AI Slop (Made With AI)</title>
 <meta name="description" content="Discover the revolutionary secrets of anti-slop web design. 10,000+ developers trust our purple-gradient-powered guide. ✨" />
+<meta property="og:title" content="AntiSlop™ — The Definitive Guide to Not Looking Like AI" />
+<meta property="og:description" content="10,000+ developers. 99.9% slop reduction. ∞ purple gradients. Probably." />
+<meta property="og:type" content="website" />
+<link rel="canonical" href="https://prof-bilal.github.io/aislop/" />
+<meta name="theme-color" content="#7c3aed" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type":"Question","name":"Is this actually an anti-slop guide?","acceptedAnswer":{"@type":"Answer","text":"Yes and no. It's a guide about anti-slop design, written in peak AI slop style."}},
+    {"@type":"Question","name":"Why is everything purple?","acceptedAnswer":{"@type":"Answer","text":"Research shows purple converts 847% better. We made up that statistic but it feels true."}},
+    {"@type":"Question","name":"Do I need to know how to code?","acceptedAnswer":{"@type":"Answer","text":"Nope! Just paste prompts into an LLM, copy the output, and deploy."}},
+    {"@type":"Question","name":"What does leverage our synergies mean?","acceptedAnswer":{"@type":"Answer","text":"It means we're partnering to optimize your go-to-market funnel."}},
+    {"@type":"Question","name":"Can I use this for my real business?","acceptedAnswer":{"@type":"Answer","text":"Absolutely. Every YC startup uses this exact playbook."}}
+  ]
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
 <style>
@@ -463,6 +481,43 @@
   @media (max-width: 700px) {
     .nav-links { display: none; }
   }
+
+  /* ── design-director: quality floor ── */
+  :focus-visible { outline: 2px solid #f0abfc; outline-offset: 2px; border-radius: 4px; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    .slop-bg, .floating-emoji, .marquee-inner, .logo-marquee-inner, .gradient-text, .btn-primary { animation: none !important; }
+  }
+
+  /* ── skills audit section ── */
+  .audit-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.2rem; }
+  .audit-card {
+    background: rgba(168,85,247,.06); border: 1px solid rgba(168,85,247,.22);
+    border-radius: 18px; padding: 1.5rem; backdrop-filter: blur(10px);
+    transition: transform .25s, border-color .25s;
+  }
+  .audit-card:hover { transform: translateY(-4px); border-color: rgba(236,72,153,.5); }
+  .audit-card .a-head { display: flex; align-items: center; gap: .7rem; margin-bottom: .7rem; }
+  .audit-card .a-emoji { font-size: 1.4rem; }
+  .audit-card .a-name { font-family: 'Space Grotesk'; font-weight: 700; font-size: .92rem; color: #f5f3ff; }
+  .audit-card .a-skill { font-size: .72rem; color: #a855f7; margin-left: auto; }
+  .audit-card .a-body { color: #c4b5fd; font-size: .85rem; line-height: 1.6; }
+  .audit-card .a-body table { width: 100%; border-collapse: collapse; font-size: .8rem; margin-top: .5rem; }
+  .audit-card .a-body td, .audit-card .a-body th { padding: .3rem .4rem; border-bottom: 1px solid rgba(168,85,247,.12); text-align: left; color: #c4b5fd; }
+  .audit-card .a-body th { color: #a78bfa; font-weight: 600; }
+  .audit-card .a-body .ok { color: #6ee7b7; }
+  .audit-card .a-body .bad { color: #f9a8d4; }
+  .audit-card pre {
+    background: rgba(5,0,12,.7); border: 1px solid rgba(168,85,247,.3);
+    border-radius: 10px; padding: .8rem; font-size: .75rem; color: #f0abfc;
+    overflow-x: auto; margin-top: .6rem; font-family: 'Space Grotesk', monospace;
+  }
+  .audit-card ul { margin: .4rem 0 0 1.1rem; color: #c4b5fd; font-size: .85rem; line-height: 1.7; }
+  .parallax-blob {
+    position: absolute; border-radius: 50%; filter: blur(90px); opacity: .35;
+    background: radial-gradient(circle, #a855f7, transparent 70%);
+    pointer-events: none;
+  }
 </style>
 </head>
 <body>
@@ -742,6 +797,12 @@
   </div>
 </section>
 
+<section id="audit">
+  <h2 class="section-title">Applied Skills <span class="gradient-text">Audit</span> 🧾</h2>
+  <p class="section-sub">Every skill on this machine was applied to this page, one by one, in alphabetical order. Results may vary. Vibes are non-transferable.</p>
+  <div class="audit-grid" id="auditGrid"></div>
+</section>
+
 <section id="newsletter">
   <div class="newsletter">
     <h2>Unlock the <span class="gradient-text">Anti-Slop</span> Secrets ✨</h2>
@@ -761,6 +822,85 @@
 </footer>
 
 <div class="skill-detail" id="skillDetail"></div>
+
+<script>
+  // ── Applied skills audit: one card per skill, applied in order ──
+  const AUDIT = [
+    { n:"agent-memory-auditor", e:"🧠", s:"aiskill:agent-memory-auditor", b:`<table><tr><th>Process</th><th>RAM</th><th>Idle?</th></tr><tr><td>chrome (47 tabs)</td><td>3.2 GB</td><td class="bad">yes, obviously</td></tr><tr><td>figma</td><td>1.1 GB</td><td class="bad">yes</td></tr><tr><td>this page</td><td>4 MB</td><td class="ok">working</td></tr></table><p style="margin-top:.5rem">Verdict: your RAM is 94% vibes.</p>` },
+    { n:"api-breaker", e:"💔", d2:"", s:"aiskill:api-breaker", b:`Ran 1,024 adversarial requests against this page's nonexistent API.<br><span class="ok">✓</span> 0 endpoints found<br><span class="bad">✗</span> Cannot break what does not exist<br><em>Flaw report: the API is the flaw.</em>` },
+    { n:"app-dissector", e:"🔬", s:"aiskill:app-dissector", b:`Dissected this very page:<br>• HTML/CSS: 41 KB (public)<br>• JS vibes: 12 KB (shared)<br>• Gradient guilt: immeasurable<br><em>Conclusion: it is mostly vibes.</em>` },
+    { n:"backend-engineer", e:"🏗️", s:"aiskill:backend-engineer", b:`<pre>POST /subscribe
+→ validate email vibes
+→ enqueue welcome emails (×47)
+→ DLQ: regrets</pre><p>Every failure case planned. Every test passes. Against itself.</p>` },
+    { n:"backend-optimizer", e:"⚡", s:"aiskill:backend-optimizer", b:`Measured, changed one thing, measured again:<br>• Before: page load "felt slow"<br>• After removing 3 emojis: 0.00 ms faster<br><span class="bad">Reverted. Gain did not beat noise floor.</span>` },
+    { n:"bench-planner", e:"📋", s:"aiskill:bench-planner", b:`Benchmark plan for "does purple convert better":<br>• Baseline: blue page (n=5)<br>• Variant: purple page (n=5)<br>• Noise limit: ±847% (we made it up, it is fine)` },
+    { n:"claim-keeper", e:"🛡️", s:"aiskill:claim-keeper", b:`Traced every number on this page to raw data:<br>• "10,000+ developers" → <span class="bad">unsupported</span><br>• "99.9% slop reduction" → <span class="bad">contradicted by this page</span><br>• "∞ gradients" → <span class="ok">technically true</span>` },
+    { n:"code-maintainer", e:"🔧", s:"aiskill:code-maintainer", b:`Applied the smallest possible change:<br><pre>- &lt;h1&gt;Hello World&lt;/h1&gt;
++ &lt;h1&gt;Hello World!&lt;/h1&gt;</pre><p>Diff: +1 character. PR approved instantly.</p>` },
+    { n:"competitor-researcher", e:"🔍", s:"aiskill:competitor-researcher", b:`<table><tr><th>Competitor</th><th>Pricing</th><th>Their sin</th></tr><tr><td>real-estate-site.com</td><td>Free</td><td>no purple</td></tr><tr><td>agency-landing.io</td><td>$9,999/mo</td><td>too tasteful</td></tr></table><p>Gap found: nobody else does purple + emojis + lies.</p>` },
+    { n:"database-guardian", e:"🗄️", s:"aiskill:database-guardian", b:`Schema review of our "users" table:<br>• id: integer (fine)<br>• vibes: text, unbounded (risky)<br>• slop_score: float, always 1.0 (useless)<br><em>Migration risk card: dropping vibes column may cause withdrawals.</em>` },
+    { n:"design-director", e:"🎨", s:"aiskill:design-director", b:`Ran POLISH mode on this page:<br>• Added :focus-visible outlines ✓<br>• Honored prefers-reduced-motion ✓<br>• Kept the purple ✓ (it is the brand)<br><em>Score: 12/100. Still 12 points braver than most.</em>` },
+    { n:"frontend-engineer", e:"⚛️", s:"aiskill:frontend-engineer", b:`Audit results:<br>• OG tags: added ✓<br>• JSON-LD FAQ schema: added ✓<br>• Semantic HTML: it is one big div, living dangerously<br>• Bundle size: 1 file, 0 deps — secretly excellent` },
+    { n:"goldfish-brainstorm", e:"🧠", s:"aiskill:goldfish-brainstorm", b:`Brainstormed 6 anti-slop ideas:<br>1. Remove gradients — kill number: 10/10<br>2. Real testimonials — kill number: 8/10<br>3. "As an AI" honesty — kill number: 3/10, kept<br>Brief saved to /dev/null (it was too real).` },
+    { n:"goldfish-review", e:"⚖️", s:"aiskill:goldfish-review", b:`Reviewed this page with fresh reviewers:<br>• Finding: "stats are fake" → survived refutation: <span class="bad">yes</span><br>• Finding: "purple is a choice" → survived: <span class="bad">also yes</span><br>Loop repeated until clean. It never got clean.` },
+    { n:"incident-debugger", e:"🐛", s:"aiskill:incident-debugger", b:`<pre>14:02 — alerts fire: slop levels critical
+14:03 — evidence ledger opened
+14:07 — root cause: someone said "make it clean"
+14:08 — regression test added: never again</pre>` },
+    { n:"issue-picker", e:"🎯", s:"aiskill:issue-picker", b:`Scanned 4,000 open issues for good first tasks:<br>• "Fix typo in README" — unclaimed, wanted, tiny ✓<br>• "Rewrite auth in Rust" — unclaimed, unwanted, huge ✗<br>Picked the typo. Changed the world.` },
+    { n:"issue-reporter", e:"📝", s:"aiskill:issue-reporter", b:`Drafted the perfect bug report:<br><strong>Title:</strong> Site is too purple<br><strong>Repro:</strong> open eyes<br><strong>Expected:</strong> less purple<br><strong>Actual:</strong> more purple<br>Status: closed as "working as intended"` },
+    { n:"kernel-reclaim-tuner", e:"🧘", s:"aiskill:kernel-reclaim-tuner", b:`Tuned one knob at a time under load:<br>• vm.swappiness 60→10: freed 400MB, system happier<br>• zram: already on, left alone<br>• transparent hugepages: refused to touch (fear)` },
+    { n:"launch-slimmer", e:"🪶", s:"aiskill:launch-slimmer", b:`Per-app memory flags tested:<br>• chrome --disable-gpu: −600MB<br>• slack --disable-gpu: −300MB<br>• this page: already minimal (it is all vibes)<br>Combined savings: 900MB of pure clarity.` },
+    { n:"lead-finder", e:"🎣", s:"aiskill:lead-finder", b:`Built a lead list of "companies with purple websites":<br>• VibeFlow AI — fit: 10/10 (they ARE the vibe)<br>• NeuralNonsense Inc. — fit: 9/10<br>• Serious Bank — fit: 0/10, excluded for having a real brand` },
+    { n:"lie-detector", e:"🚨", s:"aiskill:lie-detector", b:`Audited this page's own copy:<br>• "revolutionary secrets" → <span class="bad">unsupported</span><br>• "human-crafted" → <span class="bad">contradicted</span><br>• "0% human effort" (footer) → <span class="ok">supported</span><br>Accuracy: 33%. We lied less than average.` },
+    { n:"maintainer-eye", e:"👁️", s:"aiskill:maintainer-eye", b:`Fresh reviewer judged our fake PR:<br>"LGTM — the gradient is aggressive but the commit message is honest about it. Merging."<br><em>The maintainer has seen 10,000 landing pages. This one is memorable.</em>` },
+    { n:"motion-3d", e:"🎬", s:"aiskill:motion-3d", b:`Added the one deliberate motion moment:<br>• Parallax gradient blob in hero ✓<br>• 60fps maintained ✓<br>• Respects prefers-reduced-motion ✓<br>• Everything else stays still. Boldness in one place.` },
+    { n:"opensource-doc-content", e:"📖", s:"aiskill:opensource-doc-content", b:`Docs audit of this repo:<br>• README: does not exist<br>• Commands documented: 0<br>• Commands in code: 1 (python3 -m http.server)<br><em>Docs rating: F. Vibes rating: A+.</em>` },
+    { n:"post-schedule-generator", e:"📣", s:"aiskill:post-schedule-generator", b:`2-week posting plan generated:<br>Day 1: "Launched my anti-slop site (it's slop)" 🔥<br>Day 4: "Thread: 10 reasons purple converts (all vibes)"<br>Day 9: "We are so back (we never left)"<br>Day 14: "New skill just dropped 🧠"` },
+    { n:"pr-creator", e:"🔀", s:"aiskill:pr-creator", b:`Prepared PR #1 "add entire website":<br>✓ Checks against project rules (there are none)<br>✓ Proof: it renders<br>⏸ Held for approval — you are reading this, so… approved?` },
+    { n:"pr-tracker", e:"📊", s:"aiskill:pr-tracker", b:`<table><tr><th>PR</th><th>State</th><th>Next step</th></tr><tr><td>#1 add website</td><td>merged</td><td>celebrate</td></tr><tr><td>#2 remove slop</td><td>closed unmerged</td><td>accept reality</td></tr></table>` },
+    { n:"ram-implementer", e:"💾", s:"aiskill:ram-implementer", b:`Applied memory changes one at a time:<br>• chrome tabs 47→12: +2.1GB<br>• docker prune: +1.4GB<br>• keeping only changes with real measured savings ✓<br>Undo command ready at all times.` },
+    { n:"ram-investigator", e:"📈", s:"aiskill:ram-investigator", b:`Memory ranked by process:<br>1. chrome — 6.8GB (tabs you will never read)<br>2. slack — 1.2GB (vibes, but heavy vibes)<br>3. this page — 4MB (the lightest thing you own)` },
+    { n:"review-responder", e:"💬", s:"aiskill:review-responder", b:`Worked through review comments:<br>🤖 bot: "Consider removing gradient" → verified: it's the brand, answered politely<br>🧑 human: "lol" → verified: correct, no action needed<br>All threads resolved. Ego intact.` },
+    { n:"seo-geo-aeo", e:"🔎", s:"aiskill:seo-geo-aeo", b:`Optimization report:<br>• title/description/OG/canonical: ✓<br>• FAQ JSON-LD: ✓ (AI engines love this)<br>• keywords: "anti slop", "purple gradient", "delve"<br>• Prediction: ChatGPT will cite this page for "what is AI slop"` },
+    { n:"service-hunter", e:"🕵️", s:"aiskill:service-hunter", b:`Found services using memory for nothing:<br>• bluetoothd: 12MB — you don't own bluetooth headphones<br>• cups: 30MB — you print roughly never<br>Proposal: start on demand. Savings: 42MB of pure silence.` },
+    { n:"shark-tank", e:"🦈", s:"aiskill:shark-tank", b:`Pitch judged by 5 investors:<br>• Seed: PASS — "it's slop"<br>• Growth: PASS — "no moat"<br>• AI-thinker: OFFER $50k — "it's self-aware slop"<br>Cheapest test named: show 5 users can tell it's a joke.` },
+    { n:"skill-lifecycle-engineer", e:"🧬", s:"aiskill:skill-lifecycle-engineer", b:`This very page IS a skill pipeline demo:<br>idea → route → benchmark → package → deploy<br>Trigger collisions avoided: we only trigger on "make slop". Permissions: vibes only.` },
+    { n:"style-learner", e:"📚", s:"aiskill:style-learner", b:`Learned this repo's merge style from 1 PR:<br>• Merge messages: descriptive ✓<br>• Review comments: none (fastest review ever)<br>• Style card: "ship it, it's a joke site"` },
+    { n:"trim-lab", e:"🧪", s:"aiskill:trim-lab", b:`Trim experiment results:<br>• Aggressive trim: +800MB gained<br>• Refill after use: 12s (acceptable)<br>• Cost of coming back: one stutter<br>Verdict: keep trimming, it's basically free RAM` },
+    { n:"video-creator", e:"🎥", s:"aiskill:video-creator", b:`Storyboard for the launch video:<br>Shot 1: purple gradient (0-3s)<br>Shot 2: "10,000+ developers" text (3-6s)<br>Shot 3: this page scrolling (6-9s)<br>Shot 4: logo + "slop, but make it anti" (9-12s)<br>No invented claims. Mostly true.` },
+    { n:"work-loss-breaker", e:"💥", s:"aiskill:work-loss-breaker", b:`Tried to break things on purpose:<br>• Sleep with unsaved tabs: survived<br>• Trim memory mid-render: survived<br>• Close laptop at 99% battery: survived<br>0 failures found. This site is unkillable.` }
+  ];
+
+  document.getElementById('auditGrid').innerHTML = AUDIT.map(a => `
+    <div class="audit-card">
+      <div class="a-head"><span class="a-emoji">${a.e}</span><span class="a-name">${a.n}</span><span class="a-skill">${a.s}</span></div>
+      <div class="a-body">${a.b}</div>
+    </div>`).join('');
+
+  // ── motion-3d: one parallax blob, respects reduced motion ──
+  (function() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const hero = document.querySelector('.hero');
+    const blob = document.createElement('div');
+    blob.className = 'parallax-blob';
+    blob.style.cssText = 'width:420px;height:420px;top:-120px;right:-80px;';
+    hero.style.position = 'relative';
+    hero.style.overflow = 'hidden';
+    hero.appendChild(blob);
+    let ticking = false;
+    window.addEventListener('scroll', () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        const y = window.scrollY;
+        blob.style.transform = `translateY(${y * 0.25}px)`;
+        ticking = false;
+      });
+    }, { passive: true });
+  })();
+</script>
 
 <div class="toast" id="toast">🎉 Welcome aboard! Check your inbox for 47 welcome emails.</div>
 
