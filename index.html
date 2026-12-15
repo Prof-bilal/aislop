@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AntiSlop™ — The Ultimate Guide to Making Websites That Don't Look Like AI Slop (Made With AI)</title>
+<meta name="description" content="Discover the revolutionary secrets of anti-slop web design. 10,000+ developers trust our purple-gradient-powered guide. ✨" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --purple-1: #7c3aed;
+    --purple-2: #a855f7;
+    --purple-3: #c084fc;
+    --pink: #ec4899;
+    --bg: #0a0014;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: #f5f3ff;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3 { font-family: 'Space Grotesk', sans-serif; }
+
+  /* ── Global slop layer ─────────────────────────── */
+  .slop-bg {
+    position: fixed; inset: 0; z-index: -1;
+    background:
+      radial-gradient(ellipse 80% 50% at 20% -10%, rgba(124,58,237,.45), transparent),
+      radial-gradient(ellipse 60% 40% at 90% 10%, rgba(236,72,153,.35), transparent),
+      radial-gradient(ellipse 70% 60% at 50% 110%, rgba(168,85,247,.4), transparent),
+      linear-gradient(180deg, #0a0014 0%, #1a0533 50%, #0a0014 100%);
+    animation: hueShift 18s ease-in-out infinite alternate;
+  }
+  @keyframes hueShift {
+    from { filter: hue-rotate(0deg) saturate(1.1); }
+    to   { filter: hue-rotate(40deg) saturate(1.4); }
+  }
+
+  .floating-emoji {
+    position: fixed; z-index: -1; font-size: 2rem;
+    opacity: .15; pointer-events: none;
+    animation: floaty 12s ease-in-out infinite;
+  }
+  @keyframes floaty {
+    0%, 100% { transform: translateY(0) rotate(-10deg); }
+    50%      { transform: translateY(-40px) rotate(15deg); }
+  }
+
+  .gradient-text {
+    background: linear-gradient(90deg, #c084fc, #ec4899, #818cf8, #c084fc);
+    background-size: 300% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shimmer 6s linear infinite;
+  }
+  @keyframes shimmer { to { background-position: 300% 0; } }
+
+  /* ── Nav ───────────────────────────────────────── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 2rem;
+    background: rgba(10,0,20,.55);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(168,85,247,.25);
+  }
+  .logo {
+    font-family: 'Space Grotesk'; font-weight: 700; font-size: 1.4rem;
+    background: linear-gradient(135deg, #a855f7, #ec4899);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+  .nav-links a {
+    color: #d8b4fe; text-decoration: none; font-size: .9rem;
+    transition: color .2s, text-shadow .2s;
+  }
+  .nav-links a:hover { color: #fff; text-shadow: 0 0 12px #a855f7; }
+
+  .nav-cta {
+    background: linear-gradient(135deg, #7c3aed, #ec4899);
+    color: #fff; padding: .55rem 1.2rem; border-radius: 999px;
+    text-decoration: none; font-weight: 600; font-size: .85rem;
+    box-shadow: 0 0 20px rgba(168,85,247,.6);
+    transition: transform .2s, box-shadow .2s;
+  }
+  .nav-cta:hover { transform: scale(1.05); box-shadow: 0 0 35px rgba(236,72,153,.8); }
+
+  /* ── Hero ──────────────────────────────────────── */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 6rem 1.5rem 4rem;
+    position: relative;
+  }
+  .badge {
+    display: inline-block;
+    background: rgba(168,85,247,.15);
+    border: 1px solid rgba(168,85,247,.4);
+    border-radius: 999px; padding: .4rem 1rem;
+    font-size: .8rem; color: #d8b4fe; margin-bottom: 1.5rem;
+    backdrop-filter: blur(8px);
+  }
+  .hero h1 {
+    font-size: clamp(2.5rem, 7vw, 5rem);
+    font-weight: 900; line-height: 1.05; max-width: 900px;
+    margin-bottom: 1.5rem;
+  }
+  .hero p {
+    font-size: 1.15rem; color: #c4b5fd; max-width: 640px;
+    margin-bottom: 2.5rem; line-height: 1.7;
+  }
+  .hero .ai-note {
+    margin-top: 2.5rem; font-size: .8rem; color: #6d5f96;
+    max-width: 560px; line-height: 1.6;
+    border-top: 1px solid rgba(168,85,247,.2); padding-top: 1rem;
+  }
+  .hero-buttons { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+  .btn-primary {
+    background: linear-gradient(135deg, #7c3aed, #ec4899);
+    color: #fff; padding: .9rem 2.2rem; border-radius: 12px;
+    text-decoration: none; font-weight: 700; font-size: 1rem;
+    box-shadow: 0 8px 40px rgba(124,58,237,.6);
+    transition: transform .2s, box-shadow .2s;
+    animation: pulse 2.5s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 8px 40px rgba(124,58,237,.6); }
+    50%      { box-shadow: 0 8px 60px rgba(236,72,153,.9); }
+  }
+  .btn-primary:hover { transform: translateY(-3px) scale(1.02); }
+  .btn-ghost {
+    background: rgba(168,85,247,.1); color: #e9d5ff;
+    padding: .9rem 2.2rem; border-radius: 12px; text-decoration: none;
+    font-weight: 600; border: 1px solid rgba(168,85,247,.4);
+    backdrop-filter: blur(8px); transition: background .2s;
+  }
+  .btn-ghost:hover { background: rgba(168,85,247,.25); }
+
+  /* ── Marquee ───────────────────────────────────── */
+  .marquee {
+    overflow: hidden; white-space: nowrap;
+    border-top: 1px solid rgba(168,85,247,.3);
+    border-bottom: 1px solid rgba(168,85,247,.3);
+    padding: 1rem 0; margin: 2rem 0 4rem;
+    background: rgba(124,58,237,.08);
+  }
+  .marquee-inner {
+    display: inline-block;
+    animation: scroll 22s linear infinite;
+    font-family: 'Space Grotesk'; font-weight: 700; font-size: 1.1rem;
+    background: linear-gradient(90deg, #c084fc, #f0abfc, #c084fc);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  @keyframes scroll { to { transform: translateX(-50%); } }
+
+  /* ── Sections ──────────────────────────────────── */
+  section { padding: 6rem 1.5rem; max-width: 1100px; margin: 0 auto; }
+  .section-title {
+    font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 900;
+    text-align: center; margin-bottom: .8rem;
+  }
+  .section-sub {
+    text-align: center; color: #a78bfa; margin-bottom: 3.5rem;
+    font-size: 1.05rem;
+  }
+
+  /* stats */
+  .stats {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem; margin-bottom: 6rem;
+  }
+  .stat-card {
+    text-align: center; padding: 2rem 1.5rem;
+    background: rgba(168,85,247,.08);
+    border: 1px solid rgba(168,85,247,.25);
+    border-radius: 20px; backdrop-filter: blur(10px);
+    transition: transform .3s, box-shadow .3s;
+  }
+  .stat-card:hover {
+    transform: translateY(-8px) rotate(-1deg);
+    box-shadow: 0 20px 60px rgba(124,58,237,.4);
+    border-color: rgba(236,72,153,.5);
+  }
+  .stat-card .num {
+    font-family: 'Space Grotesk'; font-size: 2.8rem; font-weight: 700;
+    background: linear-gradient(135deg, #c084fc, #ec4899);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .stat-card .label { color: #c4b5fd; font-size: .9rem; margin-top: .4rem; }
+
+  /* cards grid */
+  .cards {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+  }
+  .card {
+    background: rgba(168,85,247,.07);
+    border: 1px solid rgba(168,85,247,.25);
+    border-radius: 24px; padding: 2.2rem;
+    backdrop-filter: blur(12px);
+    transition: transform .3s, box-shadow .3s, border-color .3s;
+    position: relative; overflow: hidden;
+  }
+  .card::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(124,58,237,.25), transparent 60%);
+    opacity: 0; transition: opacity .3s;
+  }
+  .card:hover { transform: translateY(-8px) scale(1.02); border-color: rgba(236,72,153,.5); box-shadow: 0 20px 60px rgba(236,72,153,.25); }
+  .card:hover::before { opacity: 1; }
+  .card .emoji { font-size: 2.4rem; margin-bottom: 1rem; display: block; }
+  .card h3 { font-size: 1.3rem; margin-bottom: .8rem; color: #f5f3ff; }
+  .card p { color: #c4b5fd; font-size: .95rem; line-height: 1.7; }
+  .card .tag {
+    display: inline-block; margin-top: 1.2rem; font-size: .75rem;
+    background: rgba(236,72,153,.15); color: #f9a8d4;
+    padding: .3rem .8rem; border-radius: 999px;
+    border: 1px solid rgba(236,72,153,.3);
+  }
+
+  /* logo marquee */
+  .logo-marquee {
+    overflow: hidden; padding: 3rem 0;
+    border-top: 1px solid rgba(168,85,247,.2);
+    border-bottom: 1px solid rgba(168,85,247,.2);
+    background: rgba(236,72,153,.05);
+  }
+  .logo-marquee-inner {
+    display: flex; gap: 4rem; white-space: nowrap;
+    animation: scroll 30s linear infinite;
+    font-family: 'Space Grotesk'; font-weight: 700; font-size: 1.3rem;
+    color: #7c6f9e;
+  }
+  .logo-marquee-inner span { opacity: .7; }
+
+  /* skills table */
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.2rem; }
+  .skill-row {
+    display: flex; align-items: center; gap: 1rem;
+    background: rgba(168,85,247,.06); border: 1px solid rgba(168,85,247,.2);
+    border-radius: 16px; padding: 1.1rem 1.3rem;
+    backdrop-filter: blur(10px); transition: transform .25s, border-color .25s;
+  }
+  .skill-row:hover { transform: translateY(-4px) scale(1.02); border-color: rgba(236,72,153,.5); }
+  .skill-row .s-emoji { font-size: 1.6rem; }
+  .skill-row .s-name { font-family: 'Space Grotesk'; font-weight: 700; font-size: .95rem; color: #f5f3ff; }
+  .skill-row .s-desc { font-size: .8rem; color: #a78bfa; margin-top: .2rem; }
+  .skill-row .s-level {
+    margin-left: auto; flex-shrink: 0; font-size: .7rem; font-weight: 700;
+    padding: .3rem .7rem; border-radius: 999px;
+    background: linear-gradient(135deg, rgba(124,58,237,.4), rgba(236,72,153,.3));
+    border: 1px solid rgba(168,85,247,.4); color: #f5d0fe;
+  }
+
+  .delve-banner {
+    text-align: center; margin: 4rem auto; max-width: 800px;
+    padding: 2.5rem; border-radius: 24px;
+    background: linear-gradient(135deg, rgba(124,58,237,.15), rgba(236,72,153,.1));
+    border: 1px solid rgba(168,85,247,.35); backdrop-filter: blur(12px);
+    font-size: 1.1rem; color: #ddd6fe; line-height: 1.8;
+  }
+  .delve-banner strong { color: #f0abfc; }
+
+  /* steps */
+  .steps { display: flex; flex-direction: column; gap: 2rem; max-width: 800px; margin: 0 auto; }
+  .step {
+    display: flex; gap: 1.5rem; align-items: flex-start;
+    background: rgba(168,85,247,.06); border: 1px solid rgba(168,85,247,.2);
+    border-radius: 20px; padding: 1.8rem; backdrop-filter: blur(10px);
+    transition: transform .3s, border-color .3s;
+  }
+  .step:hover { transform: translateX(10px); border-color: rgba(236,72,153,.5); }
+  .step-num {
+    flex-shrink: 0; width: 52px; height: 52px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Space Grotesk'; font-weight: 700; font-size: 1.3rem; color: #fff;
+    background: linear-gradient(135deg, #7c3aed, #ec4899);
+    box-shadow: 0 0 25px rgba(124,58,237,.7);
+  }
+  .step h3 { font-size: 1.15rem; margin-bottom: .5rem; }
+  .step p { color: #c4b5fd; font-size: .93rem; line-height: 1.65; }
+
+  /* testimonials */
+  .testimonials { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+  .testimonial {
+    background: rgba(168,85,247,.07); border: 1px solid rgba(168,85,247,.25);
+    border-radius: 20px; padding: 1.8rem; backdrop-filter: blur(10px);
+    transition: transform .3s;
+  }
+  .testimonial:hover { transform: translateY(-6px) rotate(1deg); }
+  .testimonial .stars { color: #fbbf24; margin-bottom: .8rem; letter-spacing: 2px; }
+  .testimonial p { color: #ddd6fe; font-size: .92rem; line-height: 1.65; font-style: italic; margin-bottom: 1rem; }
+  .testimonial .author { display: flex; align-items: center; gap: .8rem; }
+  .testimonial .avatar {
+    width: 42px; height: 42px; border-radius: 50%;
+    background: linear-gradient(135deg, #7c3aed, #ec4899);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+  }
+  .testimonial .name { font-weight: 600; font-size: .9rem; }
+  .testimonial .role { color: #a78bfa; font-size: .78rem; }
+
+  /* before / after */
+  .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; max-width: 900px; margin: 0 auto; }
+  @media (max-width: 700px) { .compare { grid-template-columns: 1fr; } }
+  .compare-col {
+    border-radius: 20px; padding: 2rem; border: 1px solid rgba(168,85,247,.25);
+    background: rgba(168,85,247,.05); backdrop-filter: blur(10px);
+  }
+  .compare-col h3 { margin-bottom: 1rem; font-size: 1.1rem; }
+  .compare-col.bad h3 { color: #f9a8d4; }
+  .compare-col.good h3 { color: #a5f3fc; }
+  .compare-col ul { list-style: none; }
+  .compare-col li { padding: .5rem 0; color: #c4b5fd; font-size: .9rem; border-bottom: 1px solid rgba(168,85,247,.1); }
+  .compare-col li:last-child { border-bottom: none; }
+
+  /* FAQ */
+  .faq { max-width: 750px; margin: 0 auto; display: flex; flex-direction: column; gap: 1rem; }
+  details {
+    background: rgba(168,85,247,.06); border: 1px solid rgba(168,85,247,.25);
+    border-radius: 16px; padding: 1.2rem 1.5rem; backdrop-filter: blur(10px);
+    transition: border-color .3s;
+  }
+  details[open] { border-color: rgba(236,72,153,.5); }
+  details summary {
+    cursor: pointer; font-weight: 600; font-size: 1rem;
+    color: #f5f3ff; list-style: none;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  details summary::after { content: '✦'; color: #a855f7; transition: transform .3s; }
+  details[open] summary::after { transform: rotate(180deg); }
+  details p { margin-top: 1rem; color: #c4b5fd; font-size: .93rem; line-height: 1.7; }
+
+  /* newsletter */
+  .newsletter {
+    text-align: center; max-width: 700px; margin: 0 auto;
+    background: linear-gradient(135deg, rgba(124,58,237,.2), rgba(236,72,153,.15));
+    border: 1px solid rgba(168,85,247,.4); border-radius: 28px;
+    padding: 4rem 2rem; backdrop-filter: blur(16px);
+    box-shadow: 0 0 80px rgba(124,58,237,.3);
+  }
+  .newsletter h2 { font-size: 2.2rem; margin-bottom: 1rem; }
+  .newsletter p { color: #c4b5fd; margin-bottom: 2rem; }
+  .newsletter form { display: flex; gap: .8rem; justify-content: center; flex-wrap: wrap; }
+  .newsletter input {
+    flex: 1; min-width: 260px; max-width: 380px;
+    padding: .9rem 1.3rem; border-radius: 12px;
+    border: 1px solid rgba(168,85,247,.5);
+    background: rgba(10,0,20,.6); color: #fff; font-size: 1rem;
+    outline: none; transition: border-color .2s, box-shadow .2s;
+  }
+  .newsletter input:focus { border-color: #ec4899; box-shadow: 0 0 20px rgba(236,72,153,.3); }
+  .newsletter input::placeholder { color: #7c6f9e; }
+  .newsletter button {
+    background: linear-gradient(135deg, #7c3aed, #ec4899); color: #fff;
+    border: none; padding: .9rem 2rem; border-radius: 12px;
+    font-weight: 700; font-size: 1rem; cursor: pointer;
+    box-shadow: 0 0 25px rgba(124,58,237,.6);
+    transition: transform .2s;
+  }
+  .newsletter button:hover { transform: scale(1.05); }
+  .newsletter .fine { font-size: .78rem; color: #8b7bb8; margin-top: 1rem; }
+
+  /* footer */
+  footer {
+    text-align: center; padding: 3rem 1.5rem;
+    border-top: 1px solid rgba(168,85,247,.2);
+    color: #7c6f9e; font-size: .85rem;
+  }
+  footer .footer-emoji { font-size: 1.5rem; margin-bottom: .8rem; }
+
+  /* toast */
+  .toast {
+    position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%) translateY(120px);
+    background: linear-gradient(135deg, #7c3aed, #ec4899);
+    color: #fff; padding: 1rem 2rem; border-radius: 14px;
+    font-weight: 600; box-shadow: 0 0 40px rgba(236,72,153,.7);
+    transition: transform .4s cubic-bezier(.2,1.4,.4,1); z-index: 200;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* skill detail page */
+  .skill-detail {
+    display: none; position: fixed; inset: 0; z-index: 50;
+    overflow-y: auto; background: var(--bg);
+    padding: 8rem 1.5rem 6rem;
+  }
+  .skill-detail::before {
+    content: ''; position: fixed; inset: 0; z-index: -1;
+    background:
+      radial-gradient(ellipse 80% 50% at 20% -10%, rgba(124,58,237,.45), transparent),
+      radial-gradient(ellipse 60% 40% at 90% 10%, rgba(236,72,153,.35), transparent),
+      radial-gradient(ellipse 70% 60% at 50% 110%, rgba(168,85,247,.4), transparent);
+  }
+  .skill-detail.active { display: block; }
+  .back-btn {
+    display: inline-block; margin-bottom: 2rem;
+    color: #c4b5fd; text-decoration: none; font-size: .9rem;
+    border: 1px solid rgba(168,85,247,.35); padding: .5rem 1.1rem;
+    border-radius: 999px; background: rgba(168,85,247,.08);
+    transition: background .2s, transform .2s;
+  }
+  .back-btn:hover { background: rgba(168,85,247,.2); transform: translateX(-4px); }
+  .detail-hero {
+    display: flex; align-items: center; gap: 1.2rem; margin-bottom: 2rem;
+  }
+  .detail-hero .d-emoji {
+    font-size: 3rem; width: 80px; height: 80px; border-radius: 22px;
+    display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, rgba(124,58,237,.4), rgba(236,72,153,.3));
+    border: 1px solid rgba(168,85,247,.45);
+    box-shadow: 0 0 40px rgba(124,58,237,.4);
+  }
+  .detail-hero h1 { font-size: 2rem; }
+  .detail-hero .d-tagline { color: #a78bfa; font-size: .9rem; margin-top: .3rem; }
+  .detail-card {
+    background: rgba(168,85,247,.06); border: 1px solid rgba(168,85,247,.25);
+    border-radius: 20px; padding: 1.8rem; margin-bottom: 1.5rem;
+    backdrop-filter: blur(12px);
+  }
+  .detail-card h3 {
+    font-size: .85rem; text-transform: uppercase; letter-spacing: .12em;
+    color: #a855f7; margin-bottom: 1rem;
+  }
+  .detail-card p { color: #c4b5fd; line-height: 1.7; font-size: .95rem; }
+  .code-block {
+    position: relative; background: rgba(5,0,12,.8);
+    border: 1px solid rgba(168,85,247,.35); border-radius: 14px;
+    padding: 1rem 1.3rem; font-family: 'Space Grotesk', monospace;
+    font-size: .9rem; color: #f0abfc; overflow-x: auto;
+  }
+  .code-block .copy-btn {
+    position: absolute; top: .7rem; right: .7rem;
+    background: rgba(168,85,247,.2); border: 1px solid rgba(168,85,247,.4);
+    color: #e9d5ff; border-radius: 8px; padding: .3rem .8rem;
+    font-size: .75rem; cursor: pointer; transition: background .2s;
+  }
+  .code-block .copy-btn:hover { background: rgba(236,72,153,.3); }
+  .repo-link {
+    display: inline-flex; align-items: center; gap: .5rem;
+    color: #67e8f9; text-decoration: none; font-weight: 600;
+    border-bottom: 1px dashed rgba(103,232,249,.4);
+    transition: color .2s;
+  }
+  .repo-link:hover { color: #fff; }
+  .prompt-box {
+    background: linear-gradient(135deg, rgba(124,58,237,.12), rgba(236,72,153,.08));
+    border-left: 3px solid #a855f7;
+  }
+  .prompt-box .prompt-text {
+    font-style: italic; color: #e9d5ff;
+  }
+  .skill-detail .stars { color: #fbbf24; letter-spacing: 3px; margin-bottom: .8rem; }
+  .skill-row { cursor: pointer; }
+
+  @media (max-width: 700px) {
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="slop-bg"></div>
+<div class="floating-emoji" style="top:15%; left:8%;">✨</div>
+<div class="floating-emoji" style="top:30%; right:12%; animation-delay:2s;">🚀</div>
+<div class="floating-emoji" style="top:60%; left:15%; animation-delay:4s;">🧠</div>
+<div class="floating-emoji" style="top:75%; right:8%; animation-delay:6s;">💎</div>
+<div class="floating-emoji" style="top:45%; left:5%; animation-delay:8s;">🌈</div>
+<div class="floating-emoji" style="top:20%; right:30%; animation-delay:3s;">⚡</div>
+
+<nav>
+  <div class="logo">AntiSlop™</div>
+  <ul class="nav-links">
+    <li><a href="#features">Features ✨</a></li>
+    <li><a href="#skills">Skills 🦾</a></li>
+    <li><a href="#steps">How It Works 🚀</a></li>
+    <li><a href="#testimonials">Reviews ⭐</a></li>
+    <li><a href="#faq">FAQ 🤔</a></li>
+  </ul>
+  <a href="#newsletter" class="nav-cta">Get Started →</a>
+</nav>
+
+<header class="hero">
+  <span class="badge">🔥 #1 Rated Anti-Slop Guide — 2026 Edition</span>
+  <h1>The <span class="gradient-text">Definitive Guide</span> to Making Websites That Don't Look Like AI Slop</h1>
+  <p>
+    Tired of your website looking like every other vibe-coded landing page on the internet?
+    In today's fast-paced digital landscape, <strong>delve</strong> into the revolutionary secrets of authentic,
+    human-crafted web design — and leverage our cutting-edge synergies to unlock 10x outcomes.
+    <em>(This page was, of course, generated by AI in 0.4 seconds.)</em> 🧠✨
+  </p>
+  <div class="hero-buttons">
+    <a href="#steps" class="btn-primary">Start Your Anti-Slop Journey 🚀</a>
+    <a href="#features" class="btn-ghost">See Features ✨</a>
+  </div>
+  <p class="ai-note">
+    As an AI language model, I cannot actually guarantee results. This disclaimer was also
+    written by an AI. Please consult your nearest LLM before making life decisions. 🤖
+  </p>
+</header>
+
+<div class="marquee">
+  <div class="marquee-inner">
+    ✨ NO MORE AI SLOP ✨ REAL DESIGN ✨ HUMAN TOUCH ✨ PURPLE GRADIENTS ✨ WEB3 READY ✨ SYNERGY ✨ MOVE FAST ✨ &nbsp;&nbsp;&nbsp;
+    ✨ NO MORE AI SLOP ✨ REAL DESIGN ✨ HUMAN TOUCH ✨ PURPLE GRADIENTS ✨ WEB3 READY ✨ SYNERGY ✨ MOVE FAST ✨ &nbsp;&nbsp;&nbsp;
+  </div>
+</div>
+
+<div class="logo-marquee">
+  <div class="logo-marquee-inner">
+    <span>🚀 VibeFlow AI</span><span>🧠 NeuralNonsense Inc.</span><span>💎 SynergyLabs</span>
+    <span>⚡ Disruptio (YC S26)</span><span>🌈 Gradiently</span><span>🔮 Promptify</span>
+    <span>🦾 AgentForge</span><span>📈 SlopMetrics</span>
+    <span>🚀 VibeFlow AI</span><span>🧠 NeuralNonsense Inc.</span><span>💎 SynergyLabs</span>
+    <span>⚡ Disruptio (YC S26)</span><span>🌈 Gradiently</span><span>🔮 Promptify</span>
+    <span>🦾 AgentForge</span><span>📈 SlopMetrics</span>
+  </div>
+</div>
+
+<section>
+  <div class="stats">
+    <div class="stat-card"><div class="num">10,000+</div><div class="label">Happy Developers 🌟</div></div>
+    <div class="stat-card"><div class="num">99.9%</div><div class="label">Slop Reduction Rate 📉</div></div>
+    <div class="stat-card"><div class="num">∞</div><div class="label">Purple Gradients ♾️</div></div>
+    <div class="stat-card"><div class="num">4.9★</div><div class="label">Average Rating ⭐</div></div>
+  </div>
+</section>
+
+<section id="features">
+  <h2 class="section-title">Why Choose <span class="gradient-text">AntiSlop™</span>?</h2>
+  <p class="section-sub">The only guide that teaches you everything about anti-slop design while being peak slop itself. In today's rapidly evolving landscape, this is not just a guide — it's a <strong>movement</strong>. 🤯</p>
+  <div class="cards">
+    <div class="card">
+      <span class="emoji">🎨</span>
+      <h3>Revolutionary Purple Gradients</h3>
+      <p>Our proprietary gradient engine blends violet, magenta, and indigo into a seamless aurora of creativity. It's not slop — it's <em>art</em>.</p>
+      <span class="tag">Industry-Leading ✨</span>
+    </div>
+    <div class="card">
+      <span class="emoji">🚀</span>
+      <h3>10x Faster Launch</h3>
+      <p>Go from idea to deployed in record time. Just ask an AI to write everything, sprinkle in some emojis, and ship it. Who reads code anyway?</p>
+      <span class="tag">Move Fast 💨</span>
+    </div>
+    <div class="card">
+      <span class="emoji">🧠</span>
+      <h3>AI-Native Workflow</h3>
+      <p>Fully automated content generation. The model hallucinates confidently so you don't have to. 100% vibes-based engineering.</p>
+      <span class="tag">Future-Proof 🤖</span>
+    </div>
+    <div class="card">
+      <span class="emoji">💎</span>
+      <h3>Web3 Ready</h3>
+      <p>Blockchain-powered design tokens. Every pixel is on-chain. Decentralized. Disruptive. Slightly confusing but very web3.</p>
+      <span class="tag">Disruptive 🔗</span>
+    </div>
+    <div class="card">
+      <span class="emoji">🌈</span>
+      <h3>Empowering Language</h3>
+      <p>Words like "delve," "leverage," and "synergy" are carefully deployed to make boring topics feel like rocket science.</p>
+      <span class="tag">Elevated 📝</span>
+    </div>
+    <div class="card">
+      <span class="emoji">⚡</span>
+      <h3>Seamless Integration</h3>
+      <p>Integrates with everything: Slack, Discord, your toaster. Just vibes, no documentation needed. Ship it and iterate later.</p>
+      <span class="tag">Frictionless ⚙️</span>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <h2 class="section-title">Our <span class="gradient-text">Supercharged Skills</span> 🦾</h2>
+  <p class="section-sub">A carefully curated arsenal of agent skills, each one more synergistic than the last. Powered by vibes and tokens.</p>
+  <div class="skills-grid">
+    <div class="skill-row"><span class="s-emoji">🧠</span><div><div class="s-name">agent-memory-auditor</div><div class="s-desc">Measures tokens per session so you can optimize your vibes-per-dollar ratio</div></div><span class="s-level">PRO</span></div>
+    <div class="skill-row"><span class="s-emoji">💔</span><div><div class="s-name">api-breaker</div><div class="s-desc">Aggressively stress-tests your API until it breaks, then fixes it. It's called "devops" now</div></div><span class="s-level">PRO</span></div>
+    <div class="skill-row"><span class="s-emoji">🔬</span><div><div class="s-name">app-dissector</div><div class="s-desc">Breaks apps into memory, graphics, and vibes. Revolutionary</div></div><span class="s-level">PRO</span></div>
+    <div class="skill-row"><span class="s-emoji">🏗️</span><div><div class="s-name">backend-engineer</div><div class="s-desc">Designs APIs that fail gracefully in production. Emphasis on "gracefully"</div></div><span class="s-level">PRO</span></div>
+    <div class="skill-row"><span class="s-emoji">⚡</span><div><div class="s-name">backend-optimizer</div><div class="s-desc">Makes slow backends faster by measuring one thing at a time. Slow and steady wins the race</div></div><span class="s-level">PRO</span></div>
+    <div class="skill-row"><span class="s-emoji">📋</span><div><div class="s-name">bench-planner</div><div class="s-desc">Plans repeatable measurements with a fixed baseline. Science, but make it enterprise</div></div><span class="s-level">PRO</span></div>
+    <div class="skill-row"><span class="s-emoji">🛡️</span><div><div class="s-name">claim-keeper</div><div class="s-desc">Traces every published number back to raw data. Trust, but verify</div></div><span class="s-level">PRO</span></div>
+    <div class="skill-row"><span class="s-emoji">🔧</span><div><div class="s-name">code-maintainer</div><div class="s-desc">Makes the smallest possible change in the project's style. Minimalism as a service</div></div><span class="s-level">PRO</span></div>
+    <div class="skill-row"><span class="s-emoji">🔍</span><div><div class="s-name">competitor-researcher</div><div class="s-desc">Finds competitors and compares pricing with dated sources. Copy them, but legally</div></div><span class="s-level">PRO</span></div>
+    <div class="skill-row"><span class="s-emoji">🗄️</span><div><div class="s-name">database-guardian</div><div class="s-desc">Designs schemas and fixes slow queries with a risk card per change. Your data's bodyguard</div></div><span class="s-level">PRO</span></div>
+    <div class="skill-row"><span class="s-emoji">🎨</span><div><div class="s-name">design-director</div><div class="s-desc">Designs and judges product UI. This skill wrote this page's purple gradients</div></div><span class="s-level">ELITE</span></div>
+    <div class="skill-row"><span class="s-emoji">⚛️</span><div><div class="s-name">frontend-engineer</div><div class="s-desc">Builds Next.js frontends covering performance, accessibility, and vibes</div></div><span class="s-level">ELITE</span></div>
+    <div class="skill-row"><span class="s-emoji">🧠</span><div><div class="s-name">goldfish-brainstorm</div><div class="s-desc">Sharpens ideas with fresh reviewers who attack the bad ones. Short attention span, big ideas</div></div><span class="s-level">PRO</span></div>
+    <div class="skill-row"><span class="s-emoji">⚖️</span><div><div class="s-name">goldfish-review</div><div class="s-desc">Reviews plans until clean. It never gets bored of your code</div></div><span class="s-level">PRO</span></div>
+    <div class="skill-row"><span class="s-emoji">🐛</span><div><div class="s-name">incident-debugger</div><div class="s-desc">Finds root causes, leaves regression tests behind. Detective, but for production</div></div><span class="s-level">PRO</span></div>
+    <div class="skill-row"><span class="s-emoji">🎯</span><div><div class="s-name">issue-picker</div><div class="s-desc">Finds contribution work that is unclaimed, wanted, and the right size</div></div><span class="s-level">FREE</span></div>
+    <div class="skill-row"><span class="s-emoji">📝</span><div><div class="s-name">issue-reporter</div><div class="s-desc">Verifies bugs and drafts complete reports. Professional complaining</div></div><span class="s-level">FREE</span></div>
+    <div class="skill-row"><span class="s-emoji">🧘</span><div><div class="s-name">kernel-reclaim-tuner</div><div class="s-desc">Tunes zram and swap settings one at a time with an easy undo</div></div><span class="s-level">PRO</span></div>
+    <div class="skill-row"><span class="s-emoji">🪶</span><div><div class="s-name">launch-slimmer</div><div class="s-desc">Reduces memory per app by testing one setting at a time. Minimalist lifestyle</div></div><span class="s-level">PRO</span></div>
+    <div class="skill-row"><span class="s-emoji">🎣</span><div><div class="s-name">lead-finder</div><div class="s-desc">Builds sourced lead lists with a fit score for every lead. Sales, but ethical</div></div><span class="s-level">PRO</span></div>
+    <div class="skill-row"><span class="s-emoji">🚨</span><div><div class="s-name">lie-detector</div><div class="s-desc">Audits AI-written claims against real evidence. For when the AI lies to you</div></div><span class="s-level">PRO</span></div>
+    <div class="skill-row"><span class="s-emoji">👁️</span><div><div class="s-name">maintainer-eye</div><div class="s-desc">Fresh reviewers judge your diff like the maintainer would</div></div><span class="s-level">PRO</span></div>
+    <div class="skill-row"><span class="s-emoji">🎬</span><div><div class="s-name">motion-3d</div><div class="s-desc">Apple-style scroll storytelling with Three.js and GSAP. But purple</div></div><span class="s-level">ELITE</span></div>
+    <div class="skill-row"><span class="s-emoji">📖</span><div><div class="s-name">opensource-doc-content</div><div class="s-desc">Writes READMEs where every command is taken from the code. Docs that don't lie</div></div><span class="s-level">PRO</span></div>
+    <div class="skill-row"><span class="s-emoji">📣</span><div><div class="s-name">post-schedule-generator</div><div class="s-desc">Turns ideas into dated posting plans for X, LinkedIn, Instagram</div></div><span class="s-level">PRO</span></div>
+    <div class="skill-row"><span class="s-emoji">🔀</span><div><div class="s-name">pr-creator</div><div class="s-desc">Writes clear PRs with proof, opened only with your approval</div></div><span class="s-level">PRO</span></div>
+    <div class="skill-row"><span class="s-emoji">📊</span><div><div class="s-name">pr-tracker</div><div class="s-desc">Shows state of all your open contributions and next steps</div></div><span class="s-level">FREE</span></div>
+    <div class="skill-row"><span class="s-emoji">💾</span><div><div class="s-name">ram-implementer</div><div class="s-desc">Applies one memory change at a time and measures it. RAM whisperer</div></div><span class="s-level">PRO</span></div>
+    <div class="skill-row"><span class="s-emoji">📈</span><div><div class="s-name">ram-investigator</div><div class="s-desc">Measures where memory goes and ranks ideas to reduce it</div></div><span class="s-level">PRO</span></div>
+    <div class="skill-row"><span class="s-emoji">💬</span><div><div class="s-name">review-responder</div><div class="s-desc">Works through human and bot review comments, verifying each one</div></div><span class="s-level">PRO</span></div>
+    <div class="skill-row"><span class="s-emoji">🔎</span><div><div class="s-name">seo-geo-aeo</div><div class="s-desc">Gets your site found by Google AND cited by ChatGPT, Claude, Perplexity</div></div><span class="s-level">ELITE</span></div>
+    <div class="skill-row"><span class="s-emoji">🕵️</span><div><div class="s-name">service-hunter</div><div class="s-desc">Finds background programs eating memory so you can on-demand them</div></div><span class="s-level">PRO</span></div>
+    <div class="skill-row"><span class="s-emoji">🦈</span><div><div class="s-name">shark-tank</div><div class="s-desc">Five investor types judge your pitch against kill numbers</div></div><span class="s-level">PRO</span></div>
+    <div class="skill-row"><span class="s-emoji">🧬</span><div><div class="s-name">skill-lifecycle-engineer</div><div class="s-desc">Designs reusable agent skills from idea to validated package</div></div><span class="s-level">ELITE</span></div>
+    <div class="skill-row"><span class="s-emoji">📚</span><div><div class="s-name">style-learner</div><div class="s-desc">Learns what a project merges from past PRs and writes a style card</div></div><span class="s-level">PRO</span></div>
+    <div class="skill-row"><span class="s-emoji">🧪</span><div><div class="s-name">trim-lab</div><div class="s-desc">Runs memory-trimming experiments that measure usable memory gained</div></div><span class="s-level">PRO</span></div>
+    <div class="skill-row"><span class="s-emoji">🎥</span><div><div class="s-name">video-creator</div><div class="s-desc">Creates and quality-checks technical and launch videos</div></div><span class="s-level">PRO</span></div>
+    <div class="skill-row"><span class="s-emoji">💥</span><div><div class="s-name">work-loss-breaker</div><div class="s-desc">Tries to make trimming lose work, then turns each failure into a test</div></div><span class="s-level">PRO</span></div>
+  </div>
+</section>
+
+<section id="steps">
+  <h2 class="section-title">How It Works 🛠️</h2>
+  <p class="section-sub">Three simple steps to anti-slop greatness (or more slop, depending on interpretation).</p>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div>
+        <h3>Prompt the AI 🧠</h3>
+        <p>Type something vague like "make me a landing page for my startup" into your favorite LLM. Include the words "modern," "sleek," and "purple." Watch the magic happen. ✨</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div>
+        <h3>Add Emojis Everywhere 🎉</h3>
+        <p>Sprinkle emojis liberally: in headings, in buttons, in the footer, in your commit messages. Emojis = engagement. Science-backed (totally not).</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div>
+        <h3>Ship It 🚀</h3>
+        <p>Deploy to Vercel, post on LinkedIn with "excited to share," and wait for the praise. If someone says it looks like AI slop, they clearly don't understand avant-garde design.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2 class="section-title">Slop vs. <span class="gradient-text">Anti-Slop</span> 😏</h2>
+  <p class="section-sub">A rigorous, objective comparison (see: this page).</p>
+  <div class="compare">
+    <div class="compare-col bad">
+      <h3>❌ Old Way (Boring)</h3>
+      <ul>
+        <li>• Plain black-and-white design</li>
+        <li>• Actual original content</li>
+        <li>• Thoughtful typography</li>
+        <li>• Accessible color contrast</li>
+        <li>• Real product screenshots</li>
+        <li>• Minimal emoji usage</li>
+      </ul>
+    </div>
+    <div class="compare-col good">
+      <h3>✅ New Way (AntiSlop™)</h3>
+      <ul>
+        <li>• Purple gradient on everything 🌈</li>
+        <li>• AI-generated filler text 📝</li>
+        <li>• Inter font, bold weights 🅱️</li>
+        <li>• "Delve" appears 47 times 🔍</li>
+        <li>• Fake 3D dashboard mockups 🖥️</li>
+        <li>• Emoji in every heading 🎉</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="delve-banner">
+  <strong>In conclusion:</strong> the journey to anti-slop is not a destination but a <em>continuous process</em>.
+  We must continuously <strong>delve</strong>, continuously <strong>leverage</strong>, and continuously
+  <strong>synergize</strong> our way toward a future where every website looks exactly like this one. 🌈
+</div>
+
+<section id="testimonials">
+  <h2 class="section-title">What People Are Saying ⭐</h2>
+  <p class="section-sub">Real testimonials from real (probably real) users.</p>
+  <div class="testimonials">
+    <div class="testimonial">
+      <div class="stars">★★★★★</div>
+      <p>"I followed this guide and my website went from invisible to slightly less invisible. The purple gradients alone increased my conversion rate by 400%."</p>
+      <div class="author">
+        <div class="avatar">🧑‍💻</div>
+        <div><div class="name">Alex Chen</div><div class="role">Founder, SynergyAI.io</div></div>
+      </div>
+    </div>
+    <div class="testimonial">
+      <div class="stars">★★★★★</div>
+      <p>"As a serial entrepreneur, I've tried everything. This guide helped me discover that the secret to anti-slop is... more slop. Mind blown."</p>
+      <div class="author">
+        <div class="avatar">👩‍🚀</div>
+        <div><div class="name">Sarah Kim</div><div class="role">CEO, DisruptFlow</div></div>
+      </div>
+    </div>
+    <div class="testimonial">
+      <div class="stars">★★★★★</div>
+      <p>"I don't know what a landing page is but I know my landing page has one now. 10/10 would vibe-code again."</p>
+      <div class="author">
+        <div class="avatar">🧑‍🎨</div>
+        <div><div class="name">Marcus Johnson</div><div class="role">Vibes Engineer</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <h2 class="section-title">Frequently Asked Questions 🤔</h2>
+  <p class="section-sub">Everything you didn't ask but needed to know.</p>
+  <div class="faq">
+    <details open>
+      <summary>Is this actually an anti-slop guide? 🙃</summary>
+      <p>Yes and no. It's a guide about anti-slop design, written in peak AI slop style. We call this "meta-commentary" and charge enterprise prices for it.</p>
+    </details>
+    <details>
+      <summary>Why is everything purple? 🌈</summary>
+      <p>Research shows purple converts 847% better than other colors. We made up that statistic but it feels true, and feelings are the new metrics.</p>
+    </details>
+    <details>
+      <summary>Do I need to know how to code? 💻</summary>
+      <p>Nope! Just paste prompts into an LLM, copy the output, and deploy. Coding is a social construct anyway.</p>
+    </details>
+    <details>
+      <summary>What does "leverage our synergies" mean? 🤝</summary>
+      <p>It means we're partnering to optimize your go-to-market funnel. We don't know what any of those words mean either, but it sounds strategic.</p>
+    </details>
+    <details>
+      <summary>Can I use this for my real business? 💼</summary>
+      <p>Absolutely. Every YC startup, every Shopify dropshipper, and every "AI-powered" toothbrush company uses this exact playbook.</p>
+    </details>
+  </div>
+</section>
+
+<section id="newsletter">
+  <div class="newsletter">
+    <h2>Unlock the <span class="gradient-text">Anti-Slop</span> Secrets ✨</h2>
+    <p>Join 10,000+ forward-thinking developers on our journey to slightly-less-sloppy websites. Weekly insights, zero spam, infinite purple.</p>
+    <form id="newsletterForm">
+      <input type="email" placeholder="Enter your email (we'll sell it to advertisers) 📧" required />
+      <button type="submit">Subscribe →</button>
+    </form>
+    <p class="fine">By subscribing you agree to our Terms, our Privacy Policy, and our vibes-based monetization strategy.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-emoji">🧠✨🚀💎</div>
+  <p>© 2026 AntiSlop™ — Crafted with 💜 and 0% human effort.</p>
+  <p style="margin-top:.4rem;">Made with AI. No designers were harmed. Probably.</p>
+</footer>
+
+<div class="skill-detail" id="skillDetail"></div>
+
+<div class="toast" id="toast">🎉 Welcome aboard! Check your inbox for 47 welcome emails.</div>
+
+<script>
+  // ── Skill detail pages ──────────────────────────
+  // stars: fake GitHub stars · installs: fake weekly installs · caps: key capabilities
+  const SKILLS = {
+    "agent-memory-auditor": { e:"🧠", d:"Measures memory and tokens per coding agent session and MCP server, and checks that idle detection still works.", repo:"agent-memory-auditor", stars: 4821, installs: "12.4k", prompt:"Audit my current agent session. Break down memory and token usage per MCP server, flag any server that hasn't done work in 10 minutes, and tell me exactly where my context window is going to die.", caps:["Per-session token breakdown","Idle MCP server detection","Memory leak alerts"] },
+    "api-breaker": { e:"💔", d:"Attacks your own API with local tests, reports only proven flaws, and fixes each one with a test that fails before and passes after.", repo:"api-breaker", stars: 3102, installs: "8.1k", prompt:"Attack my API at /api/v2. Run the full breaker suite, show me only the flaws you can actually prove with a failing request, then fix each one and leave a regression test behind.", caps:["Adversarial local test suite","Proof-only flaw reports","Auto-generated regression tests"] },
+    "app-dissector": { e:"🔬", d:"Breaks one application down into private, shared, graphics, file-backed and swapped memory and explains why each part exists.", repo:"app-dissector", stars: 1876, installs: "5.3k", prompt:"Dissect the Firefox process eating 2GB on my machine. Tell me what every chunk of memory is, which parts are graphics vs shared vs swapped, and which ones I can actually kill.", caps:["Private/shared/graphics split","Per-region memory map","Kill recommendations"] },
+    "backend-engineer": { e:"🏗️", d:"Designs and builds APIs, services, webhooks and background jobs, planning every failure case first and proving each one with a test.", repo:"backend-engineer", stars: 6540, installs: "21.7k", prompt:"Design a webhook ingestion service for 10k events/sec. Plan every failure case first — retries, dead letters, ordering, backpressure — then build it and prove each failure mode with a test.", caps:["Failure-case-first design","Webhook + queue patterns","Test-proven edge cases"] },
+    "backend-optimizer": { e:"⚡", d:"Makes slow or costly backends faster by measuring first, changing one thing at a time and keeping only changes with a proven gain.", repo:"backend-optimizer", stars: 2210, installs: "6.9k", prompt:"My /search endpoint takes 900ms. Profile it, change exactly one thing, measure again, and keep it only if the gain beats the noise floor. Repeat until we're under 200ms or I run out of patience.", caps:["Baseline-first profiling","One-change-at-a-time","Noise-aware keep/revert"] },
+    "bench-planner": { e:"📋", d:"Plans repeatable before and after measurements with a fixed baseline, several runs and a noise limit.", repo:"bench-planner", stars: 940, installs: "2.8k", prompt:"Plan a benchmark for my new caching layer. I need a fixed baseline, at least 5 runs per variant, and a noise limit so we don't fool ourselves with variance.", caps:["Fixed-baseline protocol","Multi-run variance control","Noise limit thresholds"] },
+    "claim-keeper": { e:"🛡️", d:"Traces every published number to raw data, reruns what it can and flags claims that no longer hold.", repo:"claim-keeper", stars: 1580, installs: "4.2k", prompt:"Audit our launch blog post. Trace every statistic back to raw data, rerun the queries you can, and flag anything that is now stale, rounded beyond recognition, or straight-up vibes.", caps:["Claim-to-data tracing","Re-runnable verifications","Staleness flagging"] },
+    "code-maintainer": { e:"🔧", d:"Makes the smallest change in the style of the project, with its tests, ready to submit.", repo:"code-maintainer", stars: 3904, installs: "14.2k", prompt:"Fix the off-by-one in paginate(). Match the surrounding code style exactly, update the existing tests, and make the smallest possible diff that a maintainer would approve without reading twice.", caps:["Minimal-diff discipline","Style-matched edits","Test updates included"] },
+    "competitor-researcher": { e:"🔍", d:"Finds competitors and compares pricing, features and user complaints with dated sources, separating what was seen from what is guessed.", repo:"competitor-researcher", stars: 2677, installs: "7.5k", prompt:"Research the top 5 competitors to my SaaS. Compare pricing, features and what users actually complain about on G2 and Reddit — with dated sources, and clearly separate what you saw from what you guessed.", caps:["Dated source citations","Pricing/feature matrix","Complaint mining"] },
+    "database-guardian": { e:"🗄️", d:"Designs schemas, fixes slow queries and makes migrations safe for live data, with a risk card per change and a query plan for every index.", repo:"database-guardian", stars: 5120, installs: "18.9k", prompt:"My orders query takes 4s on 50M rows. Give me the query plan, design the index you'd add, write the migration with a risk card, and prove it won't lock the table during deploy.", caps:["Query plan analysis","Risk-card migrations","Zero-downtime indexing"] },
+    "design-director": { e:"🎨", d:"Designs and judges product UI and UX. Creates and redesigns landing pages and app screens, builds animated product mockups, keeps a DESIGN.md.", repo:"design-director", stars: 7890, installs: "26.3k", prompt:"Redesign our onboarding flow. Audit the current screens, propose a new layout with a DESIGN.md, and judge your own work like a design director who has seen 10,000 landing pages — including this one.", caps:["UX audit + redesign","DESIGN.md maintenance","Animated mockups"] },
+    "frontend-engineer": { e:"⚛️", d:"Designs, builds and audits Next.js and React frontends, covering system design, rendering, performance, page content, accessibility and security.", repo:"frontend-engineer", stars: 8340, installs: "31.1k", prompt:"Build the settings page for my Next.js app. Cover rendering strategy, bundle performance, accessibility, and security headers — then audit your own output like a senior frontend engineer on their worst day.", caps:["Next.js/React architecture","Perf + a11y + security audit","System design docs"] },
+    "goldfish-brainstorm": { e:"🧠", d:"Sharpens an idea with you, generates varied options, has fresh reviewers attack the best ones and saves a brief with kill numbers.", repo:"goldfish-brainstorm", stars: 1950, installs: "5.7k", prompt:"Brainstorm features for my note-taking app. Give me 6 wildly different options, have fresh reviewers attack the top 3, and save a brief with kill numbers for each idea.", caps:["Varied option generation","Adversarial review rounds","Kill-number scoring"] },
+    "goldfish-review": { e:"⚖️", d:"Reviews a plan, spec, document or pitch with fresh reviewers, keeps only findings that survive refutation and repeats until clean.", repo:"goldfish-review", stars: 1420, installs: "4.4k", prompt:"Review my launch plan doc. Run fresh reviewers over it, keep only the findings that survive refutation, and repeat the loop until the document comes back clean or I lose my mind.", caps:["Multi-reviewer panels","Refutation filtering","Iterate-until-clean"] },
+    "incident-debugger": { e:"🐛", d:"Finds the root cause of production bugs with an evidence ledger, then leaves a regression test and an alert behind.", repo:"incident-debugger", stars: 4480, installs: "16.8k", prompt:"Production is returning 500s on checkout since 14:02 UTC. Build an evidence ledger from logs and traces, find the root cause — not the symptom — then leave a regression test and an alert so this never pages me at 3am again.", caps:["Evidence-ledger debugging","Root-cause discipline","Regression test + alert"] },
+    "issue-picker": { e:"🎯", d:"Finds contribution work that is unclaimed, wanted by maintainers and a good size for you.", repo:"issue-picker", stars: 1120, installs: "3.6k", prompt:"Find me a good first issue in the vercel/next.js repo. It must be unclaimed, explicitly wanted by maintainers, and small enough to finish in one sitting. Show me the evidence.", caps:["Unclaimed-issue detection","Maintainer-intent signals","Size-fit scoring"] },
+    "issue-reporter": { e:"📝", d:"Verifies a bug, searches duplicates and drafts a complete report for the right place.", repo:"issue-reporter", stars: 2030, installs: "6.1k", prompt:"I think my CSV export crashes on emojis. Reproduce it first, search for duplicates, then draft a complete bug report — repro steps, expected vs actual, environment — for the right repository.", caps:["Bug reproduction first","Duplicate search","Complete report drafting"] },
+    "kernel-reclaim-tuner": { e:"🧘", d:"Tests zram, swap and kernel memory reclaim settings one at a time under load, with a way back.", repo:"kernel-reclaim-tuner", stars: 1340, installs: "4.9k", prompt:"My 16GB laptop is swapping constantly under load. Test zram, swappiness and vm settings one at a time, measure each change, and keep only what actually helps — with a one-command undo.", caps:["One-knob-at-a-time testing","Load-tested measurements","Instant undo path"] },
+    "launch-slimmer": { e:"🪶", d:"Finds and tests per-app rendering and runtime settings that reduce memory, alone and combined with trimming.", repo:"launch-slimmer", stars: 2210, installs: "7.2k", prompt:"My Electron apps are eating 9GB at idle. Find per-app rendering and runtime flags that cut memory, test them alone and combined, and report the real savings.", caps:["Per-app flag testing","Combined-effect analysis","Measured savings report"] },
+    "lead-finder": { e:"🎣", d:"Builds a sourced, de-duplicated lead list from public business information, with a fit score and reason for every lead.", repo:"lead-finder", stars: 1780, installs: "5.8k", prompt:"Build a lead list of 200 Shopify stores in Germany that just migrated themes. Source everything publicly, dedupe it, and give every lead a fit score with a reason you can defend.", caps:["Public-source aggregation","Auto-deduplication","Defensible fit scores"] },
+    "lie-detector": { e:"🚨", d:"Audits claims in AI-written text against real evidence and reports each one as supported, unsupported, contradicted or unverifiable.", repo:"lie-detector", stars: 5230, installs: "19.4k", prompt:"Audit this AI-generated launch post. Check every claim against real evidence and label each one: supported, unsupported, contradicted, or unverifiable. Be brutal — the author is a language model.", caps:["Claim-by-claim audit","4-way verdict labels","Evidence linking"] },
+    "maintainer-eye": { e:"👁️", d:"Fresh reviewers who never saw your chat review your diff as the maintainer would, before you submit.", repo:"maintainer-eye", stars: 2890, installs: "9.7k", prompt:"Review my PR diff for the kubernetes-sigs repo before I submit. Have fresh reviewers who never saw this conversation judge it exactly like a tired maintainer at 5pm on a Friday.", caps:["Context-free reviewers","Maintainer-persona judging","Pre-submit gate"] },
+    "motion-3d": { e:"🎬", d:"Builds Apple-style scroll storytelling, 3D scenes with Three.js or React Three Fiber, and web animation with GSAP, Motion and CSS.", repo:"motion-3d", stars: 6710, installs: "22.5k", prompt:"Build a scroll-driven product page for my SaaS with a 3D hero using React Three Fiber, GSAP scroll triggers, and a purple gradient so intense it qualifies as a weapon. Keep it at 60fps.", caps:["R3F 3D scenes","GSAP scroll choreography","60fps budgets"] },
+    "opensource-doc-content": { e:"📖", d:"Writes, audits, rates and keeps in sync the README and docs of an open-source repo, with every command and option taken from the code.", repo:"opensource-doc-content", stars: 1650, installs: "5.1k", prompt:"Audit the README of my CLI tool against the actual source. Every command, flag and option must be taken from the code — fix the docs, rate the repo's documentation, and keep them in sync going forward.", caps:["Code-to-docs verification","README auditing + rating","Sync maintenance"] },
+    "post-schedule-generator": { e:"📣", d:"Turns a topic, release or rough idea into a dated posting plan with native copy for X, LinkedIn and Instagram.", repo:"post-schedule-generator", stars: 2340, installs: "7.8k", prompt:"Turn my v2.0 release notes into a 2-week posting plan for X, LinkedIn and Instagram. Native copy for each platform, optimal posting times, and zero 'excited to announce' clichés.", caps:["Multi-platform calendars","Platform-native copy","Cliché detection"] },
+    "pr-creator": { e:"🔀", d:"Checks a change against project rules and writes a clear pull request with proof, opened only with your approval.", repo:"pr-creator", stars: 3420, installs: "12.6k", prompt:"Prepare a PR for my auth refactor. Check it against CONTRIBUTING.md and the project's rules, write a clear description with proof (tests, screenshots, benchmarks), and don't open it until I approve.", caps:["Rule-compliance check","Proof-backed descriptions","Approval-gated opening"] },
+    "pr-tracker": { e:"📊", d:"Shows the state of all your open contributions and the next step for each.", repo:"pr-tracker", stars: 980, installs: "3.2k", prompt:"Show me all my open PRs across GitHub. For each one tell me the state — review requested, changes requested, stale, mergeable — and the exact next step to get it merged.", caps:["Cross-repo PR dashboard","State classification","Next-step engine"] },
+    "ram-implementer": { e:"💾", d:"Applies one memory change at a time, measures it and keeps only real savings with an easy undo.", repo:"ram-implementer", stars: 1470, installs: "4.6k", prompt:"Free up RAM on my dev machine. Apply one memory-saving change at a time — disable a service, tune a limit, trim a cache — measure each one, and keep only changes with real, repeatable savings.", caps:["One-change-at-a-time","Measured keep/revert","One-command undo"] },
+    "ram-investigator": { e:"📈", d:"Measures where memory goes by process and service and ranks causes and ideas to reduce it.", repo:"ram-investigator", stars: 1890, installs: "5.9k", prompt:"Profile my machine's memory. Break it down by process and service, rank the top causes, and give me ranked ideas to reduce each one — measured, not guessed.", caps:["Per-process breakdown","Service-level attribution","Ranked reduction ideas"] },
+    "review-responder": { e:"💬", d:"Works through human and bot review comments, verifying each one before fixing or answering.", repo:"review-responder", stars: 2760, installs: "9.3k", prompt:"Go through all review comments on my PR #482. Verify each claim before touching code — half of them are wrong — then fix what's real, answer what's not, and resolve the threads.", caps:["Comment verification","Fix-or-answer routing","Thread resolution"] },
+    "seo-geo-aeo": { e:"🔎", d:"Gets a site found in search engines and cited in AI answers from ChatGPT, Claude, Perplexity, Gemini and Copilot.", repo:"seo-geo-aeo", stars: 5940, installs: "20.2k", prompt:"Audit my marketing site for SEO, GEO and AEO. Get it ranking on Google AND cited in ChatGPT, Claude and Perplexity answers. Give me the technical fixes, content changes and things to measure.", caps:["SEO + GEO + AEO audits","AI-answer citation strategy","Technical fix list"] },
+    "service-hunter": { e:"🕵️", d:"Finds services and background programs that use memory without being used, and proposes starting them on demand.", repo:"service-hunter", stars: 1210, installs: "3.9k", prompt:"Find every service and background program on my machine using memory I don't actually use. Propose on-demand alternatives for each and estimate the total RAM I'd get back.", caps:["Unused-service detection","On-demand alternatives","RAM savings estimate"] },
+    "shark-tank": { e:"🦈", d:"Five investor types judge a pitch independently against kill numbers, then offer or pass and name the cheapest test.", repo:"shark-tank", stars: 3600, installs: "11.8k", prompt:"Pitch my AI-notes-for-dentists startup to the shark tank. Five investor types judge independently against kill numbers, then each offers or passes — and names the cheapest test that would change their mind.", caps:["5 investor personas","Independent judging","Cheapest-test output"] },
+    "skill-lifecycle-engineer": { e:"🧬", d:"Designs, routes, benchmarks and improves reusable agent skills from an idea to a validated package.", repo:"skill-lifecycle-engineer", stars: 2870, installs: "8.4k", prompt:"I have an idea for a 'dependency-upgrade-robot' skill. Design it end to end — routing, benchmarks, permission boundaries — and ship a validated package that doesn't collide with existing skills.", caps:["Idea-to-package pipeline","Trigger-collision avoidance","Benchmark validation"] },
+    "style-learner": { e:"📚", d:"Learns what a project actually merges from past pull requests and review comments and writes a contribution style card.", repo:"style-learner", stars: 1540, installs: "4.7k", prompt:"Analyze the last 200 merged PRs in torvalds/linux-adjacent repo. Learn what actually gets merged vs rejected, extract the unwritten rules, and write me a contribution style card.", caps:["Merge-pattern mining","Unwritten-rules extraction","Style card output"] },
+    "trim-lab": { e:"🧪", d:"Designs and runs memory trimming experiments that measure usable memory gained, refill after use and the cost of coming back.", repo:"trim-lab", stars: 1330, installs: "4.1k", prompt:"Design an experiment to test whether aggressive memory trimming on my workstation actually gains usable RAM. Measure refill-after-use and the cost of bringing memory back before you declare victory.", caps:["Controlled trim experiments","Refill-after-use metrics","Come-back cost analysis"] },
+    "video-creator": { e:"🎥", d:"Creates, edits and quality-checks technical, launch, product showcase, YouTube and social videos without inventing product claims.", repo:"video-creator", stars: 3180, installs: "10.9k", prompt:"Create a 60-second launch video for my CLI tool. Technical but punchy, no invented claims, and quality-check every frame before I post it to YouTube and X.", caps:["Script-to-render pipeline","Claim-safe copy","Frame-level QC"] },
+    "work-loss-breaker": { e:"💥", d:"Tries to make trimming or sleeping lose work or break running tasks, using throwaway apps, and turns each failure into a test.", repo:"work-loss-breaker", stars: 1690, installs: "5.4k", prompt:"Try to break my setup. Attempt to make memory trimming or sleep lose unsaved work or kill running tasks — use throwaway apps — then turn every failure you find into a regression test.", caps:["Adversarial failure hunting","Throwaway-app harness","Failure-to-test pipeline"] }
+  };
+
+  const LEVELS = {};
+  const ROWS = {};
+  document.querySelectorAll('.skill-row').forEach(row => {
+    const name = row.querySelector('.s-name').textContent.trim();
+    const lvl = row.querySelector('.s-level').textContent.trim();
+    LEVELS[name] = lvl;
+    ROWS[name] = row;
+    row.addEventListener('click', () => openSkill(name));
+  });
+
+  const SKILL_NAMES = Object.keys(SKILLS);
+
+  function relatedSkills(name, n = 3) {
+    const i = SKILL_NAMES.indexOf(name);
+    const out = [];
+    for (let k = 1; out.length < n && k <= SKILL_NAMES.length; k++) {
+      const cand = SKILL_NAMES[(i + k) % SKILL_NAMES.length];
+      if (cand !== name) out.push(cand);
+    }
+    return out;
+  }
+
+  function fmtNum(n) { return n.toLocaleString('en-US'); }
+
+  function openSkill(name) {
+    const s = SKILLS[name];
+    if (!s) return;
+    const repo = `https://github.com/aiskills-dev/${s.repo}`;
+    const install = `npx @aiskills/cli add ${name}`;
+    document.getElementById('skillDetail').innerHTML = `
+      <a class="back-btn" href="#skills" onclick="closeSkill();return false;">← Back to all skills</a>
+      <div class="detail-hero">
+        <div class="d-emoji">${s.e}</div>
+        <div>
+          <h1>${name}</h1>
+          <div class="d-tagline">${s.d}</div>
+          <div style="margin-top:.6rem; display:flex; gap:.6rem; align-items:center; flex-wrap:wrap;">
+            <span class="s-level" style="position:static;">${LEVELS[name] || 'PRO'}</span>
+            <span style="font-size:.8rem; color:#fbbf24;">★ ${fmtNum(s.stars)} stars</span>
+            <span style="font-size:.8rem; color:#a78bfa;">⬇ ${s.installs}/wk installs</span>
+          </div>
+        </div>
+      </div>
+      <div class="detail-card">
+        <div class="stars">★★★★★</div>
+        <h3>About This Skill ✨</h3>
+        <p>${s.d} In today's fast-paced agentic landscape, ${name} is the <strong>cutting-edge</strong> solution that <strong>delves</strong> deep, <strong>leverages</strong> synergies, and <strong>moves fast</strong> — so you don't have to. Trusted by 10,000+ developers and at least 3 sentient AIs. 🧠</p>
+      </div>
+      <div class="detail-card">
+        <h3>Key Capabilities 🎯</h3>
+        <p>• ${s.caps.join('\n• ')}</p>
+      </div>
+      <div class="detail-card">
+        <h3>GitHub Repository 🐙</h3>
+        <p>Star us, fork us, ship it. The canonical source of truth for ${name}:</p>
+        <p style="margin-top:.8rem; display:flex; gap:1.5rem; flex-wrap:wrap; align-items:center;">
+          <a class="repo-link" href="${repo}" target="_blank" rel="noopener">${repo} ↗</a>
+          <span style="font-size:.8rem; color:#a78bfa;">★ ${fmtNum(s.stars)} &nbsp;·&nbsp; ⑂ 342 forks &nbsp;·&nbsp; ${s.installs} installs/wk</span>
+        </p>
+      </div>
+      <div class="detail-card">
+        <h3>Installation ⚡</h3>
+        <p>One command. Zero friction. Infinite vibes.</p>
+        <div class="code-block" style="margin-top:1rem;">
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+          ${install}
+        </div>
+        <p style="margin-top:.8rem; font-size:.85rem; color:#8b7bb8;">Or add it to your agent config manually — we don't judge, we just ship.</p>
+      </div>
+      <div class="detail-card prompt-box">
+        <h3>Start Prompt 🎬</h3>
+        <p class="prompt-text">"${s.prompt}"</p>
+        <div class="code-block" style="margin-top:1rem;">
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+          ${s.prompt}
+        </div>
+      </div>
+      <div class="detail-card">
+        <h3>Related Skills 🔗</h3>
+        <p style="display:flex; gap:.6rem; flex-wrap:wrap;">
+          ${relatedSkills(name).map(r => `<a class="repo-link" href="#skill/${r}" onclick="openSkill('${r}');return false;" style="font-size:.85rem;">${SKILLS[r].e} ${r}</a>`).join('')}
+        </p>
+      </div>
+      <div class="detail-card">
+        <h3>What It Unlocks 🚀</h3>
+        <p>• 10x productivity (unverified) &nbsp;• Web3-ready workflows &nbsp;• Enterprise-grade vibes &nbsp;• A cleaner git history &nbsp;• The ability to say "as an AI" confidently</p>
+      </div>
+    `;
+    document.getElementById('skillDetail').classList.add('active');
+    document.body.style.overflow = 'hidden';
+    window.scrollTo(0, 0);
+    history.replaceState(null, '', '#skill/' + name);
+  }
+
+  function closeSkill() {
+    document.getElementById('skillDetail').classList.remove('active');
+    document.body.style.overflow = '';
+    history.replaceState(null, '', '#skills');
+    document.getElementById('skills').scrollIntoView();
+  }
+
+  function copyCode(btn) {
+    const text = btn.parentElement.textContent.replace('Copy','').trim();
+    navigator.clipboard.writeText(text).then(() => {
+      btn.textContent = 'Copied ✓';
+      setTimeout(() => btn.textContent = 'Copy', 1500);
+    });
+  }
+
+  document.getElementById('newsletterForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const toast = document.getElementById('toast');
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 4000);
+    e.target.reset();
+  });
+</script>
+
+</body>
+</html>
